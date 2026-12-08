@@ -1,0 +1,73 @@
+---
+/**
+ * Phosphor icons (regular weight), inlined at build time. Only icons imported below are
+ * available; to add one, import it from @phosphor-icons/core/assets/regular/<name>.svg?raw
+ * and add it to the map. Never hand-draw icon paths.
+ */
+import arrowLeft from '@phosphor-icons/core/assets/regular/arrow-left.svg?raw';
+import arrowRight from '@phosphor-icons/core/assets/regular/arrow-right.svg?raw';
+import arrowUpRight from '@phosphor-icons/core/assets/regular/arrow-up-right.svg?raw';
+import arrowsClockwise from '@phosphor-icons/core/assets/regular/arrows-clockwise.svg?raw';
+import caretDown from '@phosphor-icons/core/assets/regular/caret-down.svg?raw';
+import caretRight from '@phosphor-icons/core/assets/regular/caret-right.svg?raw';
+import check from '@phosphor-icons/core/assets/regular/check.svg?raw';
+import clock from '@phosphor-icons/core/assets/regular/clock.svg?raw';
+import envelope from '@phosphor-icons/core/assets/regular/envelope-simple.svg?raw';
+import facebook from '@phosphor-icons/core/assets/regular/facebook-logo.svg?raw';
+import handbag from '@phosphor-icons/core/assets/regular/handbag-simple.svg?raw';
+import list from '@phosphor-icons/core/assets/regular/list.svg?raw';
+import mapPin from '@phosphor-icons/core/assets/regular/map-pin-simple.svg?raw';
+import minus from '@phosphor-icons/core/assets/regular/minus.svg?raw';
+import money from '@phosphor-icons/core/assets/regular/money.svg?raw';
+import packageIcon from '@phosphor-icons/core/assets/regular/package.svg?raw';
+import phone from '@phosphor-icons/core/assets/regular/phone.svg?raw';
+import plus from '@phosphor-icons/core/assets/regular/plus.svg?raw';
+import ruler from '@phosphor-icons/core/assets/regular/ruler.svg?raw';
+import trash from '@phosphor-icons/core/assets/regular/trash.svg?raw';
+import truck from '@phosphor-icons/core/assets/regular/truck.svg?raw';
+import warning from '@phosphor-icons/core/assets/regular/warning.svg?raw';
+import whatsapp from '@phosphor-icons/core/assets/regular/whatsapp-logo.svg?raw';
+import x from '@phosphor-icons/core/assets/regular/x.svg?raw';
+
+const icons = {
+  'arrow-left': arrowLeft,
+  'arrow-right': arrowRight,
+  'arrow-up-right': arrowUpRight,
+  'arrows-clockwise': arrowsClockwise,
+  'caret-down': caretDown,
+  'caret-right': caretRight,
+  check,
+  clock,
+  envelope,
+  facebook,
+  handbag,
+  list,
+  'map-pin': mapPin,
+  minus,
+  money,
+  package: packageIcon,
+  phone,
+  plus,
+  ruler,
+  trash,
+  truck,
+  warning,
+  whatsapp,
+  x,
+} as const;
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+  class?: string;
+  /** Accessible label. Omit for decorative icons (the default). */
+  label?: string;
+}
+
+const { name, class: cls = '', label } = Astro.props;
+const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
+const svg = icons[name].replace('<svg ', `<svg class="icon ${cls}" ${a11y} focusable="false" `);
+---
+
+<Fragment set:html={svg} />

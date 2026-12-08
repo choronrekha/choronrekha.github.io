@@ -1,0 +1,172 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { footer } from '../data/copy';
+import { categories } from '../lib/catalog';
+import { site, waLink } from '../data/site';
+import { url } from '../lib/url';
+
+// Concentric "rekha" lines from the shoe box lid, drawn around the bottom-right corner.
+const arcs = Array.from({ length: 7 }, (_, i) => 120 + i * 34);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <svg class="footer__lines" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+    {arcs.map((r) => <path d={`M400 ${400 - r} A ${r} ${r} 0 0 0 ${400 - r} 400`} />)}
+  </svg>
+
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <Logo layout="stacked" tone="paper" />
+      <p class="footer__statement">{footer.statement}</p>
+    </div>
+
+    <nav class="footer__col" aria-label="Shop">
+      <h2 class="caps">Shop</h2>
+      <ul role="list">
+        <li><a href={url('/shop/')}>All shoes</a></li>
+        {
+          categories.map((c) => (
+            <li>
+              <a href={url(`/shop/${c.slug}/`)}>{c.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav class="footer__col" aria-label="Help">
+      <h2 class="caps">Help</h2>
+      <ul role="list">
+        <li><a href={url('/size-guide/')}>Size guide</a></li>
+        <li><a href={url('/delivery-exchange/')}>Delivery &amp; exchange</a></li>
+        <li><a href={url('/our-story/')}>Our story</a></li>
+        <li><a href={url('/contact/')}>Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h2 class="caps">Talk to us</h2>
+      <ul role="list">
+        <li>
+          <a href={waLink()} target="_blank" rel="noopener">
+            <Icon name="whatsapp" /> WhatsApp
+          </a>
+        </li>
+        {
+          site.facebook && (
+            <li>
+              <a href={site.facebook} target="_blank" rel="noopener">
+                <Icon name="facebook" /> Facebook
+              </a>
+            </li>
+          )
+        }
+        {
+          site.email && (
+            <li>
+              <a href={`mailto:${site.email}`}>
+                <Icon name="envelope" /> {site.email}
+              </a>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer__base">
+    <p>© {year} {site.name} {site.descriptor}</p>
+    <p>Cash on delivery. Size exchange within {site.exchangeDays} days.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+    color: var(--paper);
+    padding-top: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .footer__lines {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(46vw, 420px);
+    height: auto;
+    fill: none;
+    stroke: var(--copper);
+    stroke-width: 1;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .footer__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+
+  .footer__statement {
+    margin-top: 1.5rem;
+    max-width: 32ch;
+    color: rgb(246 244 238 / 0.78);
+  }
+
+  .footer__col h2 {
+    margin-bottom: 1.1rem;
+    color: var(--kraft);
+  }
+
+  .footer__col ul {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .footer__col a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgb(246 244 238 / 0.9);
+    text-decoration: none;
+  }
+
+  .footer__col a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: var(--copper);
+  }
+
+  .footer__base {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-block: 1.5rem;
+    border-top: 1px solid rgb(246 244 238 / 0.16);
+    font-size: 0.85rem;
+    color: rgb(246 244 238 / 0.7);
+  }
+
+  @media (max-width: 899px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

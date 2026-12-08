@@ -108,7 +108,10 @@ Mobile: menu button opening a full-height sheet.
 - `src/data/site.ts`: brand name, WhatsApp number (may be empty: then links use `https://wa.me/?text=`),
   delivery fees, social links, currency formatting.
 - `src/data/products.ts`: `export const products: Product[]` (see type in `src/lib/types.ts`).
-- `src/data/photos.json`: `{ [slug]: Photo[] }` plus `"_brand"` key for lifestyle/hero shots.
+- `src/data/photos.json`: `{ "products": { [slug]: Photo[] }, "brand": { hero, men, women, sandals, sneakers, story } }`
+  (Photo type in `src/lib/types.ts`).
+- `src/data/copy.ts`: all page copy (home, story, size guide, delivery & exchange, contact, 404, footer).
+  Page code imports strings from here; do not write marketing copy inline in components.
 - `src/lib/catalog.ts`: `getProducts()`, `getProduct(slug)`, `getByCategory(cat)`, `imagesFor(slug)`,
   `categories` (slug, label, blurb).
 - `src/lib/url.ts`: `url(path)` base-aware link builder. `img(photo, width)` Unsplash sizing helper.
