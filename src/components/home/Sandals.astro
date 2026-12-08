@@ -1,0 +1,57 @@
+---
+import ProductCard from '../ProductCard.astro';
+import Icon from '../Icon.astro';
+import { getByCategory } from '../../lib/catalog';
+import { home } from '../../data/copy';
+import { url } from '../../lib/url';
+
+const products = getByCategory('sandals').slice(0, 4);
+---
+
+<section class="section sand">
+  <div class="container sand__grid" data-reveal>
+    <div class="sand__text">
+      <h2 class="h2">{home.sandalsRail.title}</h2>
+      <p class="lede sand__sub">{home.sandalsRail.sub}</p>
+      <a class="link-arrow" href={url('/shop/sandals/')}>Shop sandals <Icon name="arrow-right" /></a>
+    </div>
+    <div class="sand__products">
+      {products.map((p) => <ProductCard product={p} sizes="(min-width: 1100px) 22vw, 46vw" />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sand__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .sand__sub {
+    margin: 1rem 0 1.5rem;
+  }
+
+  .sand__products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .sand__grid {
+      grid-template-columns: 1fr 2.2fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .sand__text {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+
+    .sand__products {
+      gap: 2.25rem 1.5rem;
+    }
+  }
+</style>

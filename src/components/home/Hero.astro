@@ -1,0 +1,108 @@
+---
+import Img from '../Img.astro';
+import Icon from '../Icon.astro';
+import { brandPhotos } from '../../lib/catalog';
+import { home } from '../../data/copy';
+import { url } from '../../lib/url';
+---
+
+<section class="hero">
+  <div class="hero__text">
+    <p class="hero__bn bn" title={home.hero.bnMeaning}>
+      {home.hero.bn}<span class="visually-hidden"> ({home.hero.bnMeaning})</span>
+    </p>
+    <h1 class="display hero__h">{home.hero.headline}</h1>
+    <p class="lede hero__sub">{home.hero.sub}</p>
+    <div class="hero__actions">
+      <a class="btn" href={url('/shop/')}>{home.hero.cta}</a>
+      <a class="link-arrow" href="#ordering">How ordering works <Icon name="arrow-right" /></a>
+    </div>
+  </div>
+  <div class="hero__media">
+    <Img photo={brandPhotos.hero} ratio="4/3" priority sizes="(min-width: 768px) 58vw, 100vw" />
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-top: 2rem;
+  }
+
+  .hero__text {
+    padding: 0 var(--gutter) 2.25rem;
+  }
+
+  .hero__bn {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--copper-ink);
+    margin-bottom: 0.9rem;
+  }
+
+  .hero__h {
+    margin-bottom: 1.1rem;
+  }
+
+  .hero__sub {
+    margin-bottom: 1.75rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 1.75rem;
+  }
+
+  .hero__media :global(.img) {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__bn,
+    .hero__h,
+    .hero__sub,
+    .hero__actions {
+      animation: rise 700ms var(--ease) both;
+    }
+    .hero__h {
+      animation-delay: 80ms;
+    }
+    .hero__sub {
+      animation-delay: 160ms;
+    }
+    .hero__actions {
+      animation-delay: 240ms;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      grid-template-columns: 5fr 7fr;
+      align-items: center;
+      padding-top: 0;
+    }
+
+    .hero__text {
+      /* left edge aligns with the container, the image bleeds to the right viewport edge */
+      padding: 2rem 2rem 2rem max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+    }
+
+    .hero__bn {
+      font-size: 1.25rem;
+    }
+
+    .hero__h {
+      font-size: clamp(2.4rem, 4.4vw, 4.2rem);
+    }
+  }
+</style>
