@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShopListing from '../../components/shop/ShopListing.astro';
+import { categories, getByCategory } from '../../lib/catalog';
+import { home } from '../../data/copy';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { category: category.slug }, props: { category } }));
+}
+
+const { category } = Astro.props;
+const blurb = home.categories[category.slug].blurb;
+---
+
+<BaseLayout title={category.title} description={`${blurb}. Cash on delivery across Bangladesh.`}>
+  <ShopListing title={category.title} {blurb} products={getByCategory(category.slug)} current={category.slug} />
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShopListing from '../../components/shop/ShopListing.astro';
+import { getProducts } from '../../lib/catalog';
+
+const blurb = 'Leather shoes, sandals, women’s footwear and sneakers.';
+---
+
+<BaseLayout title="All shoes" description={`${blurb} Cash on delivery across Bangladesh.`}>
+  <ShopListing title="All shoes" {blurb} products={getProducts()} />
+</BaseLayout>
