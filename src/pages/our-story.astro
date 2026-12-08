@@ -9,7 +9,7 @@ import { url } from '../lib/url';
 <BaseLayout title={story.title} description={story.intro}>
   <header class="opening container">
     <h1 class="small-title caps">{story.title}</h1>
-    <p class="bn wordmark" lang="bn">{story.bn}</p>
+    <p class="wordmark"><img src={url('/brand/wordmark-bn.svg')} alt={story.bn} lang="bn" width="1731" height="408" /></p>
     <p class="meaning muted">{story.bnMeaning}</p>
     <p class="lede">{story.intro}</p>
   </header>
@@ -49,10 +49,11 @@ import { url } from '../lib/url';
     margin-bottom: 0.75rem;
   }
   .wordmark {
-    font-size: clamp(4rem, 12vw, 8rem);
-    font-weight: 800;
-    line-height: 1.15;
-    color: var(--navy);
+    margin-block: 1.25rem 0.75rem;
+  }
+  .wordmark img {
+    width: auto;
+    height: clamp(4.5rem, 11vw, 8rem);
   }
   .meaning {
     margin-bottom: 1.5rem;

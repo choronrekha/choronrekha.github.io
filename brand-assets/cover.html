@@ -5,15 +5,15 @@
 <style>
   @font-face { font-family: 'Archivo'; src: url('../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
   @font-face { font-family: 'Anek Bangla'; src: url('../node_modules/@fontsource-variable/anek-bangla/files/anek-bangla-bengali-standard-normal.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; }
-  :root { --navy:#1B2A4A; --copper:#B9772F; --paper:#F6F4EE; --kraft:#C7A57B; }
+  :root { --navy:#1D2D4C; --copper:#B9763A; --paper:#F6F4EE; --kraft:#C7A57B; }
   html, body { margin:0; }
   body { width: var(--w); height: var(--h); overflow:hidden; background: var(--navy); color: var(--paper); font-family: 'Archivo', sans-serif; }
   .stage { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
   .lines { position: absolute; width: var(--lines); height: var(--lines); fill: none; stroke: var(--copper); stroke-width: 1.4; opacity: .7; }
   .lines.tl { top: 0; left: 0; transform: rotate(180deg); }
   .lines.br { right: 0; bottom: 0; }
-  .lockup { display: grid; justify-items: center; text-align: center; transform: translateY(-2%); }
-  .mark { height: var(--mark); width: auto; }
+  .lockup { display: grid; justify-items: center; text-align: center; transform: translateY(-5%); }
+  .logo { height: var(--logo); width: auto; }
   .bn { font-family: 'Anek Bangla', sans-serif; font-weight: 800; font-size: var(--bn); line-height: .95; margin-top: calc(var(--mark) * .14); letter-spacing: 0; }
   .en { font-stretch: 125%; font-weight: 640; font-size: var(--en); letter-spacing: .34em; margin-top: calc(var(--en) * .9); padding-left: .34em; }
   .sub { font-stretch: 125%; font-weight: 560; font-size: calc(var(--en) * .62); letter-spacing: .5em; padding-left: .5em; color: var(--kraft); margin-top: calc(var(--en) * .55); }
@@ -25,10 +25,7 @@
   <svg class="lines tl" viewBox="0 0 400 400" aria-hidden="true"></svg>
   <svg class="lines br" viewBox="0 0 400 400" aria-hidden="true"></svg>
   <div class="lockup">
-    <img class="mark" src="../public/brand/mark-paper.svg" alt="" />
-    <div class="bn">চরণরেখা</div>
-    <div class="en">CHORONREKHA</div>
-    <div class="sub">FOOTWEAR</div>
+    <img class="logo" src="../public/brand/logo-paper.svg" alt="Choronrekha Footwear" />
   </div>
   <p class="tag" id="tag"></p>
 </div>
@@ -39,7 +36,7 @@
   const r = document.documentElement.style;
   r.setProperty('--w', W + 'px'); r.setProperty('--h', H + 'px');
   const k = H / 624;
-  r.setProperty('--mark', (118 * k) + 'px');
+  r.setProperty('--logo', (430 * k) + 'px');
   r.setProperty('--bn', (104 * k) + 'px');
   r.setProperty('--en', (26 * k) + 'px');
   r.setProperty('--tag', (19 * k) + 'px');

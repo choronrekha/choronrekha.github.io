@@ -1,9 +1,9 @@
 /* Choronrekha design tokens and base styles. See docs/BUILD-SPEC.md section 2. */
 
 :root {
-  --navy: #1b2a4a;
+  --navy: #1d2d4c; /* from the approved logo */
   --navy-deep: #121d35;
-  --copper: #b9772f;
+  --copper: #b9763a; /* from the approved logo */
   --copper-ink: #8e5620;
   --paper: #f6f4ee;
   --paper-2: #ede8de;
