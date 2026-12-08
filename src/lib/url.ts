@@ -3,7 +3,7 @@ import type { Photo } from './types';
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /**
- * Base-aware internal URL. The site lives under /choronrekha on GitHub Pages, so every
+ * Base-aware internal URL (works with or without an Astro `base`), so every
  * internal href and asset path goes through here. Page paths get a trailing slash to
  * avoid a redirect on GitHub Pages.
  */

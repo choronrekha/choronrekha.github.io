@@ -3,13 +3,13 @@
 Static storefront for Choronrekha Footwear. Customers browse, pick a size, fill a short checkout form,
 and the order opens in WhatsApp as a pre-filled message. Payment is cash on delivery. No backend.
 
-Built with Astro. Deployed as a static site (GitHub Pages project site, base path `/choronrekha`).
+Built with Astro. Deployed as a static site on GitHub Pages at https://choronrekha.github.io (organization site, served at the root).
 
 ## Run it
 
 ```sh
 npm install
-npm run dev       # http://localhost:4321/choronrekha/
+npm run dev       # http://localhost:4321/
 npm run build     # outputs dist/
 npm run preview   # serves dist/
 ```
