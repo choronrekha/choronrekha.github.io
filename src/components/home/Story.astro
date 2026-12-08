@@ -1,0 +1,69 @@
+---
+import Img from '../Img.astro';
+import Icon from '../Icon.astro';
+import { brandPhotos } from '../../lib/catalog';
+import { home } from '../../data/copy';
+import { url } from '../../lib/url';
+---
+
+<section class="story section">
+  <div class="container story__grid" data-reveal>
+    <div class="story__media">
+      <Img photo={brandPhotos.story} ratio="4/5" sizes="(min-width: 768px) 45vw, 100vw" />
+    </div>
+    <div class="story__text">
+      <p class="bn story__bn">{home.story.bn}</p>
+      <p class="muted story__mean">{home.story.bnMeaning}</p>
+      <h2 class="h2 story__h">{home.story.headline}</h2>
+      <p class="story__body">{home.story.body}</p>
+      <a class="link-arrow" href={url('/our-story/')}>{home.story.link} <Icon name="arrow-right" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .story {
+    background: var(--paper-2);
+  }
+
+  .story__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .story__bn {
+    font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--navy);
+  }
+
+  .story__mean {
+    font-size: 0.875rem;
+    margin-bottom: 2rem;
+  }
+
+  .story__h {
+    margin-bottom: 1rem;
+    max-width: 18ch;
+  }
+
+  .story__body {
+    max-width: 48ch;
+    margin-bottom: 1.5rem;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 768px) {
+    .story__grid {
+      grid-template-columns: 5fr 6fr;
+      gap: clamp(2.5rem, 6vw, 6rem);
+    }
+
+    .story__media {
+      max-width: 520px;
+    }
+  }
+</style>

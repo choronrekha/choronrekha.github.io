@@ -1,0 +1,310 @@
+{
+  "products": {
+    "padma-derby": [
+      {
+        "id": "1673201183138-e68d0b47dbe5",
+        "src": "https://images.unsplash.com/photo-1673201183138-e68d0b47dbe5",
+        "alt": "Pair of dark brown leather derby shoes seen from above on a plain light background",
+        "credit": "Collab Media",
+        "creditUrl": "https://unsplash.com/@collab_media",
+        "page": "https://unsplash.com/photos/a-pair-of-brown-shoes-on-a-white-background-eddtBBbaw0Y"
+      },
+      {
+        "id": "1548764703-22c55cbd8210",
+        "src": "https://images.unsplash.com/photo-1548764703-22c55cbd8210",
+        "alt": "Pair of brown leather derby shoes with dark laces on a white surface",
+        "credit": "Cassidy Mills",
+        "creditUrl": "https://unsplash.com/@itscassy_wassy",
+        "page": "https://unsplash.com/photos/close-up-photography-of-brown-leather-dress-shoes-4JP9x_vcDCc"
+      }
+    ],
+    "meghna-loafer": [
+      {
+        "id": "1777987601447-266e128de448",
+        "src": "https://images.unsplash.com/photo-1777987601447-266e128de448",
+        "alt": "Pair of brown leather penny loafers on a black stool against a grey backdrop",
+        "credit": "Husien Bisky",
+        "creditUrl": "https://unsplash.com/@husien_bisky1",
+        "page": "https://unsplash.com/photos/a-pair-of-brown-leather-loafers-on-a-stool-xPpfEQe0ZiY"
+      },
+      {
+        "id": "1642978599217-287d0345389d",
+        "src": "https://images.unsplash.com/photo-1642978599217-287d0345389d",
+        "alt": "Person seated with legs crossed wearing brown leather penny loafers on a wooden floor",
+        "credit": "Moughit Fawzi",
+        "creditUrl": "https://unsplash.com/@moughitfawzi",
+        "page": "https://unsplash.com/photos/a-pair-of-mens-shoes-sitting-on-a-wooden-floor-NZ2l24C9IK8"
+      }
+    ],
+    "karnaphuli-chelsea": [
+      {
+        "id": "1534233812932-59b8fa1b780c",
+        "src": "https://images.unsplash.com/photo-1534233812932-59b8fa1b780c",
+        "alt": "Pair of black leather chelsea boots on a wooden floor against a dark background",
+        "credit": "Jia Ye",
+        "creditUrl": "https://unsplash.com/@jimmy2018",
+        "page": "https://unsplash.com/photos/pair-of-black-leather-boots-on-brown-surface-_D7x0SJjiSs"
+      },
+      {
+        "id": "1572550907105-dc3c8e55f5b1",
+        "src": "https://images.unsplash.com/photo-1572550907105-dc3c8e55f5b1",
+        "alt": "Person wearing black leather chelsea boots seen from above on grey paving",
+        "credit": "Jon Tyson",
+        "creditUrl": "https://unsplash.com/@jontyson",
+        "page": "https://unsplash.com/photos/man-wears-black-dress-shoes-uujEPtwq994"
+      }
+    ],
+    "surma-loafer": [
+      {
+        "id": "1678784973551-f38208de2529",
+        "src": "https://images.unsplash.com/photo-1678784973551-f38208de2529",
+        "alt": "Light blue suede loafer with a gold bit in a tilted box on an orange background",
+        "credit": "Mattia Occhi",
+        "creditUrl": "https://unsplash.com/@redzzz97",
+        "page": "https://unsplash.com/photos/a-pair-of-shoes-sitting-inside-of-a-box-avUyevopVlg"
+      }
+    ],
+    "feni-chappal": [
+      {
+        "id": "1678541302416-ef3d75fd27dd",
+        "src": "https://images.unsplash.com/photo-1678541302416-ef3d75fd27dd",
+        "alt": "Feet in black two-strap sandals with tan footbeds standing on a road",
+        "credit": "Karthick Gislen",
+        "creditUrl": "https://unsplash.com/@karthickgislen",
+        "page": "https://unsplash.com/photos/a-person-wearing-sandals-standing-on-a-street-0zXBzmSUCYo"
+      },
+      {
+        "id": "1647672988733-5679b9ffccc7",
+        "src": "https://images.unsplash.com/photo-1647672988733-5679b9ffccc7",
+        "alt": "Stacked tan, black and grey leather slide sandals",
+        "credit": "JL Merilles",
+        "creditUrl": "https://unsplash.com/@jl_merilles",
+        "page": "https://unsplash.com/photos/a-bunch-of-shoes-that-are-stacked-on-top-of-each-other-99cBeQQg_gU"
+      }
+    ],
+    "teesta-kolhapuri": [
+      {
+        "id": "1568347619798-2008f2ce5b94",
+        "src": "https://images.unsplash.com/photo-1568347619798-2008f2ce5b94",
+        "alt": "Pair of tan braided leather kolhapuri sandals on a wooden floor",
+        "credit": "Yogesh Pedamkar",
+        "creditUrl": "https://unsplash.com/@yogesh_7",
+        "page": "https://unsplash.com/photos/pair-of-brown-t-strap-sandals-on-floor-QdktTse7Hto"
+      },
+      {
+        "id": "1765961999112-7aea89449b62",
+        "src": "https://images.unsplash.com/photo-1765961999112-7aea89449b62",
+        "alt": "Wall of leather kolhapuri chappals in tan, black and beige",
+        "credit": "Saarth Degloorkar",
+        "creditUrl": "https://unsplash.com/@saarth123",
+        "page": "https://unsplash.com/photos/a-wall-of-assorted-leather-sandals-and-shoes-cqOaumDYUac"
+      }
+    ],
+    "jamuna-sandal": [
+      {
+        "id": "1628375385879-1af64230c2e1",
+        "src": "https://images.unsplash.com/photo-1628375385879-1af64230c2e1",
+        "alt": "Feet in dark brown leather sandals with ankle straps and white trousers",
+        "credit": "DCL \"650\"",
+        "creditUrl": "https://unsplash.com/@dclmister",
+        "page": "https://unsplash.com/photos/person-wearing-black-leather-sandals-LyJAczPSwo0"
+      },
+      {
+        "id": "1580131982906-84f1d23dbb98",
+        "src": "https://images.unsplash.com/photo-1580131982906-84f1d23dbb98",
+        "alt": "Feet in dark brown two-strap buckle sandals on a terracotta tile floor",
+        "credit": "jose aljovin",
+        "creditUrl": "https://unsplash.com/@josealjovin",
+        "page": "https://unsplash.com/photos/a-person-wearing-sandals-standing-on-a-tile-floor-3D3bjWJn3eg"
+      }
+    ],
+    "rupsha-slide": [
+      {
+        "id": "1566499003412-4736d6099504",
+        "src": "https://images.unsplash.com/photo-1566499003412-4736d6099504",
+        "alt": "Black leather slide sandals on bare feet standing on cracked grey concrete",
+        "credit": "Sincerely Media",
+        "creditUrl": "https://unsplash.com/@sincerelymedia",
+        "page": "https://unsplash.com/photos/person-wearing-black-sandals-tm9BqnNlKe8"
+      }
+    ],
+    "madhumati-flat": [
+      {
+        "id": "1781194548958-53f6acdb6dec",
+        "src": "https://images.unsplash.com/photo-1781194548958-53f6acdb6dec",
+        "alt": "Person in a cream skirt wearing black mary jane ballet flats on a tiled floor",
+        "credit": "Sou Jest",
+        "creditUrl": "https://unsplash.com/@soujest",
+        "page": "https://unsplash.com/photos/womans-legs-and-black-flat-shoes-on-a-light-floor-DFam2Z4cJlQ"
+      },
+      {
+        "id": "1758542988664-49951c5b1999",
+        "src": "https://images.unsplash.com/photo-1758542988664-49951c5b1999",
+        "alt": "Side view of a black mesh ballet flat with a small bow on a white background",
+        "credit": "kimia kazemi",
+        "creditUrl": "https://unsplash.com/@kimick",
+        "page": "https://unsplash.com/photos/a-black-woven-flat-shoe-with-a-bow-D4Go3V8lHDs"
+      }
+    ],
+    "ichamati-mule": [
+      {
+        "id": "1718365837137-13cbd931068a",
+        "src": "https://images.unsplash.com/photo-1718365837137-13cbd931068a",
+        "alt": "Pair of tan leather block-heel mules against a pale stone column",
+        "credit": "Virginia Marinova",
+        "creditUrl": "https://unsplash.com/@virginiaphotostories",
+        "page": "https://unsplash.com/photos/a-pair-of-brown-shoes-sitting-on-the-ground-kG7OFwBK8z4"
+      },
+      {
+        "id": "1718365839003-b76ab753c61e",
+        "src": "https://images.unsplash.com/photo-1718365839003-b76ab753c61e",
+        "alt": "Woman seated on stone steps wearing tan leather block-heel mules",
+        "credit": "Virginia Marinova",
+        "creditUrl": "https://unsplash.com/@virginiaphotostories",
+        "page": "https://unsplash.com/photos/a-woman-sitting-on-a-ledge-with-her-legs-crossed-7QgqCICbgHI"
+      }
+    ],
+    "kushiyara-heel": [
+      {
+        "id": "1734835489244-d1819fcd5e57",
+        "src": "https://images.unsplash.com/photo-1734835489244-d1819fcd5e57",
+        "alt": "Woman holding her leg wearing a black platform block-heel sandal with an ankle strap",
+        "credit": "Florencia Simonini",
+        "creditUrl": "https://unsplash.com/@florenciasimonini",
+        "page": "https://unsplash.com/photos/a-woman-in-high-heels-is-bent-over-o4xlr_dlQgw"
+      },
+      {
+        "id": "1618615098902-b959e3f1b94d",
+        "src": "https://images.unsplash.com/photo-1618615098902-b959e3f1b94d",
+        "alt": "Pair of black block-heel sandals with ankle straps and a metallic strap on a concrete step",
+        "credit": "Shahzad Faisal",
+        "creditUrl": "https://unsplash.com/@shahzadf",
+        "page": "https://unsplash.com/photos/black-leather-bag-on-gray-concrete-bench-k06ieah5CuU"
+      }
+    ],
+    "gorai-sandal": [
+      {
+        "id": "1741783895531-ccc860eb946a",
+        "src": "https://images.unsplash.com/photo-1741783895531-ccc860eb946a",
+        "alt": "Flat tan leather sandal with orange, red and cream crossed straps on a rock in shallow water",
+        "credit": "STONES and BONES",
+        "creditUrl": "https://unsplash.com/@stones_and_bones",
+        "page": "https://unsplash.com/photos/a-stylish-sandal-sits-on-a-rock-in-water-fQ63HUDGgQ0"
+      },
+      {
+        "id": "1679084742916-677262913e9f",
+        "src": "https://images.unsplash.com/photo-1679084742916-677262913e9f",
+        "alt": "Feet in tan flat leather sandals on a sandy beach with a white dress",
+        "credit": "sara ghasemi",
+        "creditUrl": "https://unsplash.com/@sara_ghasemi",
+        "page": "https://unsplash.com/photos/a-woman-standing-on-top-of-a-sandy-beach-EYyIBLRdRo8"
+      }
+    ],
+    "buriganga-court": [
+      {
+        "id": "1608379743498-ac08f6d022ba",
+        "src": "https://images.unsplash.com/photo-1608379743498-ac08f6d022ba",
+        "alt": "Pair of plain white leather low-top sneakers on a black background",
+        "credit": "The DK Photography",
+        "creditUrl": "https://unsplash.com/@deepain108",
+        "page": "https://unsplash.com/photos/black-and-white-nike-sneakers-jc0o2j7T5LA"
+      },
+      {
+        "id": "1636262900147-fb56689b61c5",
+        "src": "https://images.unsplash.com/photo-1636262900147-fb56689b61c5",
+        "alt": "Close-up of white leather sneakers with white laces beside a dark bag",
+        "credit": "Ervan M Wirawan",
+        "creditUrl": "https://unsplash.com/@ervan_me",
+        "page": "https://unsplash.com/photos/a-pair-of-white-shoes-sitting-on-top-of-a-black-bag-aC8CeQy5S-I"
+      }
+    ],
+    "atrai-canvas": [
+      {
+        "id": "1627361673902-c80df14aecdd",
+        "src": "https://images.unsplash.com/photo-1627361673902-c80df14aecdd",
+        "alt": "Person with crossed legs wearing white canvas low-top sneakers",
+        "credit": "Anh Tuan To",
+        "creditUrl": "https://unsplash.com/@tuan1561",
+        "page": "https://unsplash.com/photos/person-in-white-pants-and-white-nike-sneakers-SWFNDe0TvM0"
+      }
+    ],
+    "dhaleshwari-suede": [
+      {
+        "id": "1788029011405-b7e732ed6b44",
+        "src": "https://images.unsplash.com/photo-1788029011405-b7e732ed6b44",
+        "alt": "Pair of brown suede sneakers with a gum sole on a stone pavement",
+        "credit": "Maxim Tolchinskiy",
+        "creditUrl": "https://unsplash.com/@shaikhulud",
+        "page": "https://unsplash.com/photos/brown-suede-sneakers-on-stone-sidewalk--5F1mGQHh3M"
+      },
+      {
+        "id": "1651646183508-ba6906fb8726",
+        "src": "https://images.unsplash.com/photo-1651646183508-ba6906fb8726",
+        "alt": "Hand holding a tan woven leather low-top sneaker with a white sole",
+        "credit": "Ervan M Wirawan",
+        "creditUrl": "https://unsplash.com/@ervan_me",
+        "page": "https://unsplash.com/photos/a-person-holding-a-shoe-MgzDfwLXFbU"
+      }
+    ],
+    "shitalakshya-runner": [
+      {
+        "id": "1664312423042-da5260f655c9",
+        "src": "https://images.unsplash.com/photo-1664312423042-da5260f655c9",
+        "alt": "Navy blue knit running shoe with a white sole splashing through water",
+        "credit": "Vova Mosienko",
+        "creditUrl": "https://unsplash.com/@vovka2007",
+        "page": "https://unsplash.com/photos/a-blue-rope-on-a-boat-8iy5VCa6qMQ"
+      }
+    ]
+  },
+  "brand": {
+    "hero": {
+      "id": "1657034321685-1fba1b2751f3",
+      "src": "https://images.unsplash.com/photo-1657034321685-1fba1b2751f3",
+      "alt": "Pair of brown leather derby shoes on a sunlit wooden floor",
+      "credit": "Clay Banks",
+      "creditUrl": "https://unsplash.com/@claybanks",
+      "page": "https://unsplash.com/photos/a-pair-of-shoes-on-a-wood-floor-SwkJJoHJDiQ"
+    },
+    "men": {
+      "id": "1642978599217-287d0345389d",
+      "src": "https://images.unsplash.com/photo-1642978599217-287d0345389d",
+      "alt": "Person seated with legs crossed wearing brown leather penny loafers on a wooden floor",
+      "credit": "Moughit Fawzi",
+      "creditUrl": "https://unsplash.com/@moughitfawzi",
+      "page": "https://unsplash.com/photos/a-pair-of-mens-shoes-sitting-on-a-wooden-floor-NZ2l24C9IK8"
+    },
+    "women": {
+      "id": "1718365839293-820018fcc82c",
+      "src": "https://images.unsplash.com/photo-1718365839293-820018fcc82c",
+      "alt": "Woman seated on a stone ledge wearing a tan leather block-heel mule",
+      "credit": "Virginia Marinova",
+      "creditUrl": "https://unsplash.com/@virginiaphotostories",
+      "page": "https://unsplash.com/photos/a-woman-in-a-white-dress-is-sitting-on-a-ledge-7JiS5IvoGdM"
+    },
+    "sandals": {
+      "id": "1585120824848-8a5cd41493d2",
+      "src": "https://images.unsplash.com/photo-1585120824848-8a5cd41493d2",
+      "alt": "Pair of black leather sandals with a brown strap on a white slatted surface",
+      "credit": "Kushagrta Roy",
+      "creditUrl": "https://unsplash.com/@kushagrta",
+      "page": "https://unsplash.com/photos/black-and-brown-leather-sandals--JM9hYDw8iY"
+    },
+    "sneakers": {
+      "id": "1620989928625-08536e746255",
+      "src": "https://images.unsplash.com/photo-1620989928625-08536e746255",
+      "alt": "Hand holding a white leather and grey suede low-top sneaker with a gum sole",
+      "credit": "Ervan M Wirawan",
+      "creditUrl": "https://unsplash.com/@ervan_me",
+      "page": "https://unsplash.com/photos/person-holding-white-nike-low-top-sneakers-PUw24-taMKc"
+    },
+    "story": {
+      "id": "1793502618517-e888f447ee42",
+      "src": "https://images.unsplash.com/photo-1793502618517-e888f447ee42",
+      "alt": "Hands cutting brown leather on a cutting mat next to a mallet",
+      "credit": "g ghz",
+      "creditUrl": "https://unsplash.com/@gghz",
+      "page": "https://unsplash.com/photos/person-cutting-leather-with-tool-0pHj6gdja_k"
+    }
+  }
+}
