@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/content/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../components/Icon.astro';
+import { contact } from '../data/copy';
+import { site, waLink } from '../data/site';
+import { url } from '../lib/url';
+
+interface Row {
+  icon: IconName;
+  label: string;
+  text: string;
+  href: string;
+}
+
+const rows: Row[] = [
+  { icon: 'clock', label: 'Hours', text: contact.hours, href: '' },
+  ...(site.facebook
+    ? [{ icon: 'facebook' as const, label: contact.facebook.label, text: site.facebook, href: site.facebook }]
+    : []),
+  ...(site.email
+    ? [{ icon: 'envelope' as const, label: contact.email.label, text: site.email, href: `mailto:${site.email}` }]
+    : []),
+];
+---
+
+<BaseLayout title={contact.title} description={contact.intro}>
+  <PageHeader title={contact.title} intro={contact.intro} />
+
+  <section class="container main" data-reveal>
+    <div class="wa">
+      <a class="btn" href={waLink()} target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Message us on WhatsApp
+      </a>
+      <p class="muted">{contact.whatsapp.note}</p>
+    </div>
+
+    <dl class="rows">
+      {
+        rows.map((r) => (
+          <div class="row">
+            <Icon name={r.icon} />
+            <dt class="visually-hidden">{r.label}</dt>
+            <dd>{r.href ? <a href={r.href}>{r.text}</a> : r.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="container faq" data-reveal>
+    <h2 class="h3">Most common questions</h2>
+    <div class="links">
+      <a class="link-arrow" href={url('/size-guide/')}>Size guide <Icon name="arrow-right" /></a>
+      <a class="link-arrow" href={url('/delivery-exchange/')}>Delivery and exchange <Icon name="arrow-right" /></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .main {
+    display: grid;
+    gap: 2.5rem;
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+  .wa {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+  .rows {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .row :global(.icon) {
+    color: var(--copper-ink);
+  }
+  .row dd {
+    margin: 0;
+  }
+  .faq {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+  }
+  @media (max-width: 600px) {
+    .wa .btn {
+      width: 100%;
+    }
+  }
+</style>

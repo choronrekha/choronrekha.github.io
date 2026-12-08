@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { notFound } from '../data/copy';
+import { url } from '../lib/url';
+---
+
+<BaseLayout title="Page not found" description={notFound.body}>
+  <section class="container nf">
+    <h1 class="display">{notFound.title}</h1>
+    <p class="lede">{notFound.body}</p>
+    <div class="actions">
+      <a class="btn" href={url('/shop/')}>Shop the collection</a>
+      <a class="link-arrow" href={url('/')}>Go to the home page <Icon name="arrow-right" /></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+    padding-top: clamp(4rem, 10vw, 8rem);
+    padding-bottom: clamp(5rem, 12vw, 10rem);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2rem;
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 600px) {
+    .actions .btn {
+      width: 100%;
+    }
+  }
+</style>
