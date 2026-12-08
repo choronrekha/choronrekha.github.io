@@ -84,10 +84,8 @@ const disclosures = [
         <p class="desc">{product.description}</p>
 
         <fieldset class="sizes" data-sizes>
-          <div class="sizes__head">
-            <legend>Size (EU)</legend>
-            <a class="link-arrow sizes__guide" href={url('/size-guide/')}>Size guide</a>
-          </div>
+          <legend>Size (EU)</legend>
+          <a class="link-arrow sizes__guide" href={url('/size-guide/')}>Size guide</a>
           <div class="sizes__grid">
             {
               product.sizes.map((s, i) => (
@@ -274,26 +272,24 @@ const disclosures = [
     min-width: 0;
   }
 
-  .sizes__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 0.75rem;
-  }
-
+  /* legend must be the fieldset's first child; floating it lets it sit in a row with the guide link */
   .sizes legend {
+    float: left;
     padding: 0;
+    margin-bottom: 0.75rem;
     font-weight: 600;
   }
 
   .sizes__guide {
+    float: right;
     font-size: 0.875rem;
   }
 
   .sizes__grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    clear: both;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 0.4rem;
   }
 
   .size {
@@ -314,7 +310,7 @@ const disclosures = [
   .size__box {
     display: grid;
     place-items: center;
-    width: 48px;
+    width: 100%;
     height: 48px;
     border: 1.5px solid var(--line-strong);
     border-radius: var(--radius);
