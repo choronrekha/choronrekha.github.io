@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/content/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { sizeGuide } from '../data/copy';
+import { waLink } from '../data/site';
+
+const waHref = waLink('Hi Choronrekha, can you help me pick a size? My foot length is ___ cm.');
+---
+
+<BaseLayout title={sizeGuide.title} description={sizeGuide.intro}>
+  <PageHeader title={sizeGuide.title} intro={sizeGuide.intro} />
+
+  <section class="container cols" data-reveal>
+    <div class="measure">
+      <h2 class="h2">{sizeGuide.howToMeasure.title}</h2>
+      <ol class="steps" role="list">
+        {sizeGuide.howToMeasure.steps.map((s) => <li>{s}</li>)}
+      </ol>
+    </div>
+
+    <div class="chart">
+      <div class="scroll" tabindex="0" role="region" aria-label={sizeGuide.tableTitle}>
+        <table>
+          <caption class="h3">{sizeGuide.tableTitle}</caption>
+          <thead>
+            <tr>
+              {sizeGuide.columns.map((c) => <th scope="col">{c}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              sizeGuide.rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.eu}</th>
+                  <td>{r.uk}</td>
+                  <td>{r.usMen}</td>
+                  <td>{r.usWomen}</td>
+                  <td>{r.cm}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="container tips" data-reveal>
+    <ul role="list">
+      {
+        sizeGuide.tips.map((t) => (
+          <li>
+            <Icon name="check" />
+            <span>{t}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="link-arrow" href={waHref} target="_blank" rel="noopener">
+      Ask us on WhatsApp <Icon name="arrow-right" />
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .measure {
+    display: grid;
+    gap: 2rem;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    counter-reset: step;
+    display: grid;
+    gap: 1.5rem;
+    max-width: 44ch;
+  }
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    align-items: baseline;
+  }
+  .steps li::before {
+    content: counter(step);
+    font-size: 2.5rem;
+    font-stretch: 112%;
+    font-weight: 650;
+    line-height: 1;
+    color: var(--copper-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    min-width: 30rem;
+  }
+  caption {
+    text-align: left;
+    padding-bottom: 1rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.75rem 1rem 0.75rem 0;
+    font-weight: 400;
+  }
+  thead th {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    border-bottom: 1.5px solid var(--navy);
+  }
+  tbody th {
+    font-weight: 700;
+  }
+  tbody tr {
+    transition: background-color 200ms var(--ease);
+  }
+  tbody tr:hover {
+    background: var(--paper-2);
+  }
+  .tips {
+    display: grid;
+    gap: 2rem;
+    justify-items: start;
+    padding-top: clamp(1rem, 3vw, 2rem);
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+  }
+  .tips ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+    max-width: 65ch;
+  }
+  .tips li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: 0.9rem;
+  }
+  .tips li :global(.icon) {
+    color: var(--copper-ink);
+    margin-top: 0.2rem;
+  }
+  @media (max-width: 900px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

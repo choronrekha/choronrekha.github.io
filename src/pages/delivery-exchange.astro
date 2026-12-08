@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/content/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../components/Icon.astro';
+import { delivery } from '../data/copy';
+import { site } from '../data/site';
+import { taka } from '../lib/format';
+
+const icons: IconName[] = ['truck', 'money', 'arrows-clockwise', 'warning'];
+const zones = [site.delivery.dhaka, site.delivery.outside];
+---
+
+<BaseLayout title={delivery.title} description={delivery.intro}>
+  <PageHeader title={delivery.title} intro={delivery.intro} />
+
+  <section class="container block" data-reveal aria-labelledby="fees">
+    <h2 class="h2" id="fees">{delivery.feesTitle}</h2>
+    <div class="zones">
+      {
+        zones.map((z) => (
+          <div class="zone">
+            <p class="zone-label">{z.label}</p>
+            <p class="fee">{taka(z.fee)}</p>
+            <p class="days">{z.days}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="muted">Cash on delivery everywhere.</p>
+  </section>
+
+  <section class="container block" data-reveal>
+    <div class="grid">
+      {
+        delivery.sections.map((s, i) => (
+          <article class="item">
+            <Icon name={icons[i]} />
+            <h2 class="h3">{s.heading}</h2>
+            <p>{s.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container block faq" data-reveal aria-labelledby="faq">
+    <h2 class="h2" id="faq">{delivery.faqTitle}</h2>
+    <div class="list">
+      {
+        delivery.faq.map((f) => (
+          <details>
+            <summary>
+              <span>{f.q}</span>
+              <Icon class="plus" name="plus" />
+              <Icon class="minus" name="minus" />
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .block {
+    display: grid;
+    gap: 1.5rem;
+    padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+  }
+  .zones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+  .zone {
+    background: var(--paper-2);
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    display: grid;
+    gap: 0.25rem;
+  }
+  .zone-label {
+    font-weight: 600;
+  }
+  .fee {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-stretch: 112%;
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .days {
+    color: var(--muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 5vw, 4rem) clamp(2.5rem, 8vw, 7rem);
+  }
+  .item {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    max-width: 52ch;
+  }
+  .item :global(.icon) {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--copper-ink);
+    margin-bottom: 0.25rem;
+  }
+  .faq {
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+  }
+  .list {
+    max-width: 48rem;
+  }
+  details + details {
+    border-top: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(.minus),
+  details[open] summary :global(.plus) {
+    display: none;
+  }
+  details[open] summary :global(.minus) {
+    display: block;
+  }
+  details p {
+    padding-bottom: 1.25rem;
+    max-width: 60ch;
+  }
+  @media (max-width: 760px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .zones {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
