@@ -1,0 +1,557 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { site, waLink } from '../../data/site';
+import { getCategory, getProducts, imagesFor, related } from '../../lib/catalog';
+import { taka } from '../../lib/format';
+import { img, url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return getProducts().map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const category = getCategory(product.category)!;
+const photos = imagesFor(product.slug);
+const more = related(product, 4);
+const { dhaka, outside } = site.delivery;
+const imageSizes = '(min-width: 960px) 56vw, 88vw';
+
+const firstSentence = product.description.split('. ')[0].replace(/\.$/, '');
+const seoDescription = `${product.name}: ${product.kind.toLowerCase()}, ${product.color.toLowerCase()}, ${taka(product.price)}. ${firstSentence}. Cash on delivery across Bangladesh.`;
+
+const pageUrl = new URL(url(`/products/${product.slug}/`), Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  image: photos[0] ? [img(photos[0], 1200, '4/5')] : undefined,
+  description: product.description,
+  brand: { '@type': 'Brand', name: site.name },
+  color: product.color,
+  offers: {
+    '@type': 'Offer',
+    price: product.price,
+    priceCurrency: 'BDT',
+    availability: 'https://schema.org/InStock',
+    url: pageUrl,
+  },
+};
+
+const disclosures = [
+  { title: 'Fit', body: product.fit, list: [] as string[] },
+  { title: 'Materials', body: '', list: product.materials },
+  { title: 'Care', body: '', list: product.care },
+];
+---
+
+<BaseLayout
+  title={product.name}
+  description={seoDescription}
+  image={photos[0] ? img(photos[0], 1200, '4/5') : undefined}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <div class="container pdp" data-product={product.slug}>
+    <div class="pdp__layout">
+      <ul class="gallery" role="list" aria-label={`${product.name} photos`}>
+        {
+          photos.map((photo, i) => (
+            <li class="gallery__item">
+              <Img
+                photo={photo}
+                ratio="4/5"
+                sizes={imageSizes}
+                priority={i === 0}
+                alt={`${product.name}, ${product.color}${i > 0 ? `, view ${i + 1}` : ''}`}
+              />
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="info">
+        <a class="back muted" href={url(`/shop/${category.slug}/`)}>
+          <Icon name="arrow-left" />
+          {category.title}
+        </a>
+
+        <h1 class="h2 name">{product.name}</h1>
+        <p class="price">{taka(product.price)}</p>
+        <p class="kind muted">{product.kind}, {product.color.toLowerCase()}</p>
+        <p class="desc">{product.description}</p>
+
+        <fieldset class="sizes" data-sizes>
+          <div class="sizes__head">
+            <legend>Size (EU)</legend>
+            <a class="link-arrow sizes__guide" href={url('/size-guide/')}>Size guide</a>
+          </div>
+          <div class="sizes__grid">
+            {
+              product.sizes.map((s, i) => (
+                <label class="size">
+                  <input class="size__input" type="radio" name="size" value={s} aria-describedby="size-error" />
+                  <span class="size__box">{s}</span>
+                </label>
+              ))
+            }
+          </div>
+          <p class="size-error" id="size-error" data-size-error aria-live="polite"></p>
+        </fieldset>
+
+        <button class="btn btn--block add" type="button" data-add data-add-main>
+          <Icon name="check" class="add__check" />
+          <span data-add-label>Add to bag</span>
+        </button>
+
+        <a class="wa" href={waLink(`Hi Choronrekha, I have a question about the ${product.name}.`)} target="_blank" rel="noopener">
+          <Icon name="whatsapp" />
+          Ask about this shoe on WhatsApp
+        </a>
+
+        <ul class="facts" role="list">
+          <li><Icon name="money" /><span>Cash on delivery</span></li>
+          <li>
+            <Icon name="truck" />
+            <span>
+              Delivery: {dhaka.label} {taka(dhaka.fee)}, {dhaka.days}. {outside.label} {taka(outside.fee)}, {outside.days}.
+            </span>
+          </li>
+          <li><Icon name="arrows-clockwise" /><span>Size exchange within {site.exchangeDays} days</span></li>
+        </ul>
+
+        <div class="disclosures">
+          {
+            disclosures.map((d, i) => (
+              <details open={i === 0}>
+                <summary>
+                  <span>{d.title}</span>
+                  <Icon name="plus" class="sum-plus" />
+                  <Icon name="minus" class="sum-minus" />
+                </summary>
+                <div class="disc__body">
+                  {d.body && <p>{d.body}</p>}
+                  {d.list.length > 0 && (
+                    <ul>
+                      {d.list.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </details>
+            ))
+          }
+          <details>
+            <summary>
+              <span>Delivery &amp; exchange</span>
+              <Icon name="plus" class="sum-plus" />
+              <Icon name="minus" class="sum-minus" />
+            </summary>
+            <div class="disc__body">
+              <p>
+                Pay cash when your order arrives. If the size is not right, exchange it within {site.exchangeDays} days, unworn and in the box.
+              </p>
+              <p><a class="link-arrow" href={url('/delivery-exchange/')}>Delivery and exchange details<Icon name="arrow-right" /></a></p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <section class="more" aria-labelledby="more-title">
+      <h2 class="h2" id="more-title">You may also like</h2>
+      <ul class="more__grid" role="list">
+        {
+          more.map((p) => (
+            <li>
+              <ProductCard product={p} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+
+  <div class="bar" data-bar aria-hidden="true" inert>
+    <p class="bar__price">{taka(product.price)}</p>
+    <button class="btn bar__btn" type="button" data-add tabindex="-1">
+      <Icon name="check" class="add__check" />
+      <span data-add-label>Add to bag</span>
+    </button>
+  </div>
+
+  <script>
+    import '../../scripts/product';
+  </script>
+</BaseLayout>
+
+<style>
+  .pdp {
+    padding-block: 1rem clamp(3rem, 7vw, 6rem);
+  }
+
+  /* ---------- Mobile first: scroll-snap gallery, then info ---------- */
+
+  .gallery {
+    list-style: none;
+    padding: 0 var(--gutter);
+    margin: 0 calc(var(--gutter) * -1) 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery__item {
+    flex: 0 0 88vw;
+    scroll-snap-align: start;
+  }
+
+  .info {
+    display: grid;
+    gap: 0;
+    align-content: start;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    justify-self: start;
+    font-size: 0.9rem;
+    text-decoration: none;
+    min-height: 32px;
+  }
+
+  .back .icon {
+    width: 1em;
+    height: 1em;
+  }
+
+  .back:hover {
+    color: var(--navy);
+    text-decoration: underline;
+  }
+
+  .name {
+    margin-top: 0.5rem;
+    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  }
+
+  .price {
+    margin-top: 0.6rem;
+    font-size: 1.35rem;
+    font-weight: 620;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kind {
+    margin-top: 0.15rem;
+    font-size: 0.95rem;
+  }
+
+  .desc {
+    margin-top: 1.1rem;
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+
+  /* ---------- Sizes ---------- */
+
+  .sizes {
+    margin: 1.75rem 0 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .sizes__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .sizes legend {
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .sizes__guide {
+    font-size: 0.875rem;
+  }
+
+  .sizes__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .size {
+    position: relative;
+    display: block;
+  }
+
+  .size__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .size__box {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color 150ms var(--ease),
+      color 150ms var(--ease),
+      border-color 150ms var(--ease);
+  }
+
+  .size:hover .size__box {
+    border-color: var(--navy);
+  }
+
+  .size__input:checked + .size__box {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--paper);
+  }
+
+  .size__input:focus-visible + .size__box {
+    outline: 2px solid var(--copper);
+    outline-offset: 2px;
+  }
+
+  .size-error {
+    min-height: 1.4rem;
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--danger);
+  }
+
+  /* ---------- Actions ---------- */
+
+  .add {
+    margin-top: 0.5rem;
+  }
+
+  .add :global(.add__check),
+  .bar__btn :global(.add__check) {
+    display: none;
+  }
+
+  [data-added] :global(.add__check) {
+    display: block;
+  }
+
+  .wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-self: start;
+    margin-top: 1rem;
+    min-height: 32px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .facts {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.75rem;
+    display: grid;
+    gap: 0.75rem;
+    font-size: 0.925rem;
+  }
+
+  .facts li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  .facts .icon {
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.05rem;
+  }
+
+  /* ---------- Disclosures ---------- */
+
+  .disclosures {
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary :global(.sum-minus),
+  details[open] summary :global(.sum-plus) {
+    display: none;
+  }
+
+  details[open] summary :global(.sum-minus) {
+    display: block;
+  }
+
+  .disc__body {
+    display: grid;
+    gap: 0.75rem;
+    padding-bottom: 1.25rem;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+
+  .disc__body ul {
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .disc__body a {
+    color: var(--navy);
+  }
+
+  /* ---------- Related ---------- */
+
+  .more {
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .more__grid {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 0.75rem;
+  }
+
+  @media (min-width: 960px) {
+    .more__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3rem 1.5rem;
+    }
+  }
+
+  /* ---------- Mobile sticky bar ---------- */
+
+  .bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    transform: translateY(100%);
+    visibility: hidden;
+    transition:
+      transform 300ms var(--ease),
+      visibility 0s linear 300ms;
+  }
+
+  .bar.is-shown {
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .bar__price {
+    font-size: 1.15rem;
+    font-weight: 620;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bar__btn {
+    flex: 1;
+    max-width: 240px;
+  }
+
+  /* ---------- Desktop ---------- */
+
+  @media (min-width: 960px) {
+    .pdp {
+      padding-top: 2rem;
+    }
+
+    .pdp__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .gallery {
+      display: grid;
+      gap: 0.5rem;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+    }
+
+    .gallery__item {
+      flex: none;
+    }
+
+    .info {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+    }
+
+    .bar {
+      display: none;
+    }
+  }
+
+  @media (max-width: 959px) {
+    .pdp {
+      padding-bottom: 7rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar {
+      transition: none;
+    }
+  }
+</style>
