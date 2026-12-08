@@ -1,9 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Deployed to GitHub Pages as a project site: https://mikdad00000.github.io/choronrekha/
+// GitHub Pages organization site: repo choronrekha/choronrekha.github.io, served at the root.
 export default defineConfig({
-  site: 'https://mikdad00000.github.io',
-  base: '/choronrekha',
+  site: 'https://choronrekha.github.io',
   trailingSlash: 'ignore',
 });
