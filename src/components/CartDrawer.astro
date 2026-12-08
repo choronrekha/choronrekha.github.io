@@ -1,0 +1,273 @@
+---
+import Icon from './Icon.astro';
+import { checkout as copy } from '../data/copy';
+import { liteCatalog } from '../lib/catalog';
+import { url } from '../lib/url';
+---
+
+<script type="application/json" id="catalog-data" set:html={JSON.stringify(liteCatalog())} />
+
+<dialog class="bag" data-bag aria-labelledby="bag-title">
+  <div class="bag__head">
+    <h2 id="bag-title" class="h3">Your bag</h2>
+    <button class="bag__close" type="button" data-bag-close aria-label="Close bag">
+      <Icon name="x" />
+    </button>
+  </div>
+
+  <div class="bag__empty" data-bag-empty hidden>
+    <p>{copy.emptyBag}</p>
+    <a class="btn btn--ghost" href={url('/shop/')}>{copy.emptyBagCta}</a>
+  </div>
+
+  <ul class="bag__lines" role="list" data-bag-lines></ul>
+
+  <div class="bag__foot" data-bag-foot hidden>
+    <div class="bag__subtotal">
+      <span>Subtotal</span>
+      <strong data-bag-subtotal></strong>
+    </div>
+    <p class="bag__note">Delivery is added at checkout. You pay cash when the shoes arrive.</p>
+    <a class="btn btn--block" href={url('/checkout/')}>Checkout</a>
+  </div>
+
+  <template data-line-template>
+    <li class="line">
+      <a class="line__img" data-href><img alt="" width="96" height="120" data-thumb /></a>
+      <div class="line__info">
+        <a class="line__name" data-href data-name></a>
+        <p class="line__meta" data-meta></p>
+        <div class="line__qty">
+          <button type="button" data-dec aria-label="One less"><Icon name="minus" /></button>
+          <span data-qty></span>
+          <button type="button" data-inc aria-label="One more"><Icon name="plus" /></button>
+        </div>
+      </div>
+      <div class="line__end">
+        <strong data-total></strong>
+        <button type="button" class="line__remove" data-remove>Remove</button>
+      </div>
+    </li>
+  </template>
+</dialog>
+
+<script>
+  import { getCart, priced, removeItem, setQty, subscribe, subtotal } from '../scripts/cart';
+  import { taka } from '../lib/format';
+  import { site } from '../data/site';
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-bag]')!;
+  const list = dialog.querySelector<HTMLUListElement>('[data-bag-lines]')!;
+  const tpl = dialog.querySelector<HTMLTemplateElement>('[data-line-template]')!;
+  const empty = dialog.querySelector<HTMLElement>('[data-bag-empty]')!;
+  const foot = dialog.querySelector<HTMLElement>('[data-bag-foot]')!;
+  const sub = dialog.querySelector<HTMLElement>('[data-bag-subtotal]')!;
+  const maxQty = site.maxQtyPerLine;
+
+  function render() {
+    const lines = priced(getCart());
+    list.replaceChildren(
+      ...lines.map((line) => {
+        const node = tpl.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+        node.querySelectorAll<HTMLAnchorElement>('[data-href]').forEach((a) => (a.href = line.product.href));
+        const thumb = node.querySelector<HTMLImageElement>('[data-thumb]')!;
+        thumb.src = line.product.thumb;
+        thumb.alt = line.product.name;
+        node.querySelector('[data-name]')!.textContent = line.product.name;
+        node.querySelector('[data-meta]')!.textContent = `EU ${line.size}, ${line.product.color}`;
+        node.querySelector('[data-qty]')!.textContent = String(line.qty);
+        node.querySelector('[data-total]')!.textContent = taka(line.lineTotal);
+        const inc = node.querySelector<HTMLButtonElement>('[data-inc]')!;
+        inc.disabled = line.qty >= maxQty;
+        inc.addEventListener('click', () => setQty(line.key, line.qty + 1));
+        node.querySelector('[data-dec]')!.addEventListener('click', () => setQty(line.key, line.qty - 1));
+        node.querySelector('[data-remove]')!.addEventListener('click', () => removeItem(line.key));
+        return node;
+      }),
+    );
+    const has = lines.length > 0;
+    empty.hidden = has;
+    foot.hidden = !has;
+    sub.textContent = taka(subtotal(lines));
+  }
+
+  subscribe(render);
+  window.addEventListener('cart:open', () => {
+    render();
+    if (!dialog.open) dialog.showModal();
+  });
+  dialog.querySelector('[data-bag-close]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>
+
+<style>
+  .bag {
+    width: min(440px, 100vw);
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: var(--paper);
+    color: var(--navy);
+    box-shadow: -24px 0 60px rgb(18 29 53 / 0.18);
+  }
+
+  .bag[open] {
+    display: flex;
+    flex-direction: column;
+    animation: bag-in 340ms var(--ease);
+  }
+
+  @keyframes bag-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+
+  .bag::backdrop {
+    background: rgb(18 29 53 / 0.45);
+  }
+
+  .bag__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bag__close {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -0.6rem;
+    border: 0;
+    background: none;
+    color: var(--navy);
+  }
+
+  .bag__close :global(.icon) {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .bag__empty {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    padding: 2rem 1.5rem;
+  }
+
+  .bag__empty[hidden],
+  .bag__foot[hidden] {
+    display: none;
+  }
+
+  .bag__lines {
+    flex: 1;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0 1.5rem;
+  }
+
+  .line {
+    display: grid;
+    grid-template-columns: 76px 1fr auto;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .line__img img {
+    width: 76px;
+    height: 95px;
+    object-fit: cover;
+    background: var(--paper-2);
+  }
+
+  .line__name {
+    font-weight: 620;
+    text-decoration: none;
+  }
+
+  .line__meta {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .line__qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+  }
+
+  .line__qty button {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: none;
+    color: var(--navy);
+  }
+
+  .line__qty button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .line__qty :global(.icon) {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .line__qty span {
+    min-width: 1.5rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .line__end {
+    display: grid;
+    align-content: space-between;
+    justify-items: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .line__remove {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .bag__foot {
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .bag__subtotal {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bag__note {
+    margin: 0.4rem 0 1rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+</style>

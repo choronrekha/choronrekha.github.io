@@ -36,9 +36,9 @@ brand's own identity: deep navy, copper, off-white paper, kraft. Dials: VARIANCE
 ### Tokens (defined in `src/styles/global.css`; never hardcode colors elsewhere)
 | token | value | use |
 |---|---|---|
-| `--navy` | `#1B2A4A` | primary ink, primary buttons, header text, footer bg |
+| `--navy` | `#1D2D4C` | primary ink, primary buttons, header text, footer bg |
 | `--navy-deep` | `#121D35` | hover on navy, darkest text |
-| `--copper` | `#B9772F` | the ONE accent: stripes, small highlights, active states, motif lines |
+| `--copper` | `#B9763A` | the ONE accent: stripes, small highlights, active states, motif lines |
 | `--copper-ink` | `#8E5620` | copper when used as small text on paper (contrast safe) |
 | `--paper` | `#F6F4EE` | page background (matches logo background) |
 | `--paper-2` | `#EDE8DE` | secondary surface: image wells, product card backgrounds |
@@ -108,7 +108,10 @@ Mobile: menu button opening a full-height sheet.
 - `src/data/site.ts`: brand name, WhatsApp number (may be empty: then links use `https://wa.me/?text=`),
   delivery fees, social links, currency formatting.
 - `src/data/products.ts`: `export const products: Product[]` (see type in `src/lib/types.ts`).
-- `src/data/photos.json`: `{ [slug]: Photo[] }` plus `"_brand"` key for lifestyle/hero shots.
+- `src/data/photos.json`: `{ "products": { [slug]: Photo[] }, "brand": { hero, men, women, sandals, sneakers, story } }`
+  (Photo type in `src/lib/types.ts`).
+- `src/data/copy.ts`: all page copy (home, story, size guide, delivery & exchange, contact, 404, footer).
+  Page code imports strings from here; do not write marketing copy inline in components.
 - `src/lib/catalog.ts`: `getProducts()`, `getProduct(slug)`, `getByCategory(cat)`, `imagesFor(slug)`,
   `categories` (slug, label, blurb).
 - `src/lib/url.ts`: `url(path)` base-aware link builder. `img(photo, width)` Unsplash sizing helper.
@@ -127,7 +130,7 @@ Names come from Bangladeshi rivers. Prices are placeholders in BDT for the owner
 | padma-derby | Padma Derby | men | plain-toe leather derby | Dark brown | 39-45 | 4450 |
 | meghna-loafer | Meghna Penny Loafer | men | leather penny loafer | Tan | 39-45 | 3950 |
 | karnaphuli-chelsea | Karnaphuli Chelsea Boot | men | leather chelsea boot | Black | 39-45 | 5250 |
-| surma-driver | Surma Driving Moccasin | men | suede driving moccasin | Navy | 39-45 | 3450 |
+| surma-loafer | Surma Suede Loafer | men | suede bit loafer | Slate blue | 39-45 | 3450 |
 | feni-chappal | Feni Chappal | sandals | two-strap leather slide chappal | Tan | 36-45 | 1450 |
 | teesta-kolhapuri | Teesta Kolhapuri | sandals | braided leather kolhapuri | Natural | 36-45 | 1850 |
 | jamuna-sandal | Jamuna Strap Sandal | sandals | men's leather sandal with back strap | Brown | 39-45 | 2150 |
@@ -164,3 +167,10 @@ Names come from Bangladeshi rivers. Prices are placeholders in BDT for the owner
 Plain, specific, warm, short. Talk like the shop owner, not an ad agency. Prefer facts a buyer needs
 (how it fits, what it is made of, how to care for it, how delivery works). Sentences under 20 words.
 Bangla accents are real Bangla, correctly spelled, and always paired with meaning nearby for English readers.
+
+## 9. Toolchain note
+Astro is pinned to 7.4.1 because this machine runs Node 22.23.1 and Astro >=7.4.2 requires Node >=22.23.4.
+Open advisories for 7.4.1 (GHSA-mh32-jxcr-mh9f: attribute injection in dynamic tag names;
+GHSA-r3h5-4585-7x3w: @astrojs/node image endpoint) do not apply: the site is a static build of our own data,
+with no SSR, no node adapter and no user input rendered at build time. Upgrade Node (`nvm install 22`) and
+then `npm i astro@latest` when convenient.

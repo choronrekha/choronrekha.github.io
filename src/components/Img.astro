@@ -1,0 +1,48 @@
+---
+/** Responsive Unsplash image with reserved aspect ratio (no layout shift). */
+import type { Photo } from '../lib/types';
+import { dims, img, srcset, type Ratio } from '../lib/url';
+
+interface Props {
+  photo: Photo | undefined;
+  ratio: Ratio;
+  /** sizes attribute, e.g. "(min-width: 900px) 25vw, 50vw". */
+  sizes: string;
+  /** Above-the-fold images: eager + high priority. */
+  priority?: boolean;
+  class?: string;
+  alt?: string;
+}
+
+const { photo, ratio, sizes, priority = false, class: cls = '', alt } = Astro.props;
+const { width, height } = dims(1200, ratio);
+---
+
+{
+  photo ? (
+    <img
+      class:list={['img', cls]}
+      src={img(photo, 900, ratio)}
+      srcset={srcset(photo, ratio)}
+      sizes={sizes}
+      width={width}
+      height={height}
+      alt={alt ?? photo.alt}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding={priority ? 'sync' : 'async'}
+      fetchpriority={priority ? 'high' : 'auto'}
+      style={`aspect-ratio: ${ratio}`}
+    />
+  ) : (
+    <div class:list={['img img--missing', cls]} style={`aspect-ratio: ${ratio}`} aria-hidden="true" />
+  )
+}
+
+<style>
+  .img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    background: var(--paper-2);
+  }
+</style>

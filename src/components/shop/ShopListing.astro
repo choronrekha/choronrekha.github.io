@@ -1,0 +1,132 @@
+---
+import ProductCard from '../ProductCard.astro';
+import { categories } from '../../lib/catalog';
+import type { Product } from '../../lib/types';
+import { url } from '../../lib/url';
+
+interface Props {
+  title: string;
+  blurb: string;
+  products: Product[];
+  /** Category slug, or undefined for the all-shoes page. */
+  current?: string;
+}
+
+const { title, blurb, products, current } = Astro.props;
+const chips = [
+  { slug: undefined, label: 'All', href: url('/shop/') },
+  ...categories.map((c) => ({ slug: c.slug as string | undefined, label: c.label, href: url(`/shop/${c.slug}/`) })),
+];
+---
+
+<div class="container listing">
+  <header class="head">
+    <h1 class="display">{title}</h1>
+    <p class="lede">{blurb}</p>
+    <p class="count muted">{products.length} shoes</p>
+  </header>
+
+  <nav class="chips" aria-label="Shop by category">
+    {
+      chips.map((c) => (
+        <a class="chip" href={c.href} aria-current={c.slug === current ? 'page' : undefined}>
+          {c.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <ul class="grid" role="list">
+    {
+      products.map((p, i) => (
+        <li>
+          <ProductCard product={p} priority={i < 4} />
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .listing {
+    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4rem, 8vw, 6rem);
+  }
+
+  .head {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .head .display {
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  }
+
+  .count {
+    font-size: 0.9rem;
+  }
+
+  .chips {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) 0.25rem;
+    margin-bottom: 2rem;
+    scrollbar-width: none;
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 200ms var(--ease),
+      color 200ms var(--ease),
+      border-color 200ms var(--ease);
+  }
+
+  .chip:hover {
+    border-color: var(--navy);
+  }
+
+  .chip[aria-current='page'] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--paper);
+  }
+
+  .grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 0.75rem;
+  }
+
+  @media (min-width: 700px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3rem 1.25rem;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3.5rem 1.5rem;
+    }
+  }
+</style>

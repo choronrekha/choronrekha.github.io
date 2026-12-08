@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Img from '../components/Img.astro';
+import { story } from '../data/copy';
+import { brandPhotos } from '../lib/catalog';
+import { url } from '../lib/url';
+---
+
+<BaseLayout title={story.title} description={story.intro}>
+  <header class="opening container">
+    <h1 class="small-title caps">{story.title}</h1>
+    <p class="wordmark"><img src={url('/brand/wordmark-bn.svg')} alt={story.bn} lang="bn" width="1731" height="408" /></p>
+    <p class="meaning muted">{story.bnMeaning}</p>
+    <p class="lede">{story.intro}</p>
+  </header>
+
+  <div class="container photo" data-reveal>
+    <Img class="wide" photo={brandPhotos.story} ratio="21/9" sizes="100vw" priority />
+    <Img class="narrow" photo={brandPhotos.story} ratio="4/3" sizes="100vw" priority />
+  </div>
+
+  <section class="container sections">
+    {
+      story.sections.map((s) => (
+        <article class="item" data-reveal>
+          <h2 class="h3">{s.heading}</h2>
+          <p>{s.body}</p>
+        </article>
+      ))
+    }
+  </section>
+
+  <div class="container close" data-reveal>
+    <a class="btn" href={url('/shop/')}>Shop the collection</a>
+  </div>
+</BaseLayout>
+
+<style>
+  .opening {
+    padding-top: clamp(3rem, 7vw, 5.5rem);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+  }
+  .small-title {
+    color: var(--copper-ink);
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+  .wordmark {
+    margin-block: 1.25rem 0.75rem;
+  }
+  .wordmark img {
+    width: auto;
+    height: clamp(4.5rem, 11vw, 8rem);
+  }
+  .meaning {
+    margin-bottom: 1.5rem;
+  }
+  .photo :global(.narrow) {
+    display: none;
+  }
+  .sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 5vw, 4rem) clamp(2.5rem, 8vw, 7rem);
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  }
+  .item {
+    max-width: 52ch;
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+  }
+  .item::before {
+    content: '';
+    width: 40px;
+    height: 2px;
+    background: var(--copper);
+    margin-bottom: 0.6rem;
+  }
+  .close {
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+  }
+  @media (max-width: 760px) {
+    .sections {
+      grid-template-columns: 1fr;
+    }
+    .photo :global(.wide) {
+      display: none;
+    }
+    .photo :global(.narrow) {
+      display: block;
+    }
+    .close .btn {
+      width: 100%;
+    }
+  }
+</style>
