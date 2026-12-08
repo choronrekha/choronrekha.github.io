@@ -19,7 +19,7 @@ interface Props {
 const { title, description = site.description, image } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} (${site.nameBn}) | Shoes, sandals and sneakers`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = image ?? new URL(url('/brand/og.jpg'), Astro.site).href;
+const ogImage = image ?? new URL(url('/brand/og.png'), Astro.site).href;
 ---
 
 <!doctype html>
