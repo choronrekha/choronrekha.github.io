@@ -167,3 +167,10 @@ Names come from Bangladeshi rivers. Prices are placeholders in BDT for the owner
 Plain, specific, warm, short. Talk like the shop owner, not an ad agency. Prefer facts a buyer needs
 (how it fits, what it is made of, how to care for it, how delivery works). Sentences under 20 words.
 Bangla accents are real Bangla, correctly spelled, and always paired with meaning nearby for English readers.
+
+## 9. Toolchain note
+Astro is pinned to 7.4.1 because this machine runs Node 22.23.1 and Astro >=7.4.2 requires Node >=22.23.4.
+Open advisories for 7.4.1 (GHSA-mh32-jxcr-mh9f: attribute injection in dynamic tag names;
+GHSA-r3h5-4585-7x3w: @astrojs/node image endpoint) do not apply: the site is a static build of our own data,
+with no SSR, no node adapter and no user input rendered at build time. Upgrade Node (`nvm install 22`) and
+then `npm i astro@latest` when convenient.
