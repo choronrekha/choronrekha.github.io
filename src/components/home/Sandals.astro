@@ -54,4 +54,14 @@ const products = getByCategory('sandals').slice(0, 4);
       gap: 2.25rem 1.5rem;
     }
   }
+
+  @media (min-width: 1100px) {
+    .sand__grid {
+      grid-template-columns: 1fr 3.2fr;
+    }
+
+    .sand__products {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
 </style>

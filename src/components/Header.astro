@@ -15,7 +15,7 @@ const isActive = (href: string) => current.startsWith(href);
 
 <div class="notice">
   <p class="container">
-    Cash on delivery across Bangladesh. Size exchange within {site.exchangeDays} days.
+    Cash on delivery across Bangladesh.<span class="notice__more"> Size exchange within {site.exchangeDays} days.</span>
   </p>
 </div>
 
@@ -108,6 +108,12 @@ const isActive = (href: string) => current.startsWith(href);
 
   .notice p {
     padding-block: 0.5rem;
+  }
+
+  @media (max-width: 539px) {
+    .notice__more {
+      display: none;
+    }
   }
 
   .header {

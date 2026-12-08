@@ -122,7 +122,7 @@ export const delivery = {
   sections: [
     {
       heading: 'Delivery zones and times',
-      body: 'We deliver across Bangladesh. Inside Dhaka is faster and cheaper. Outside Dhaka takes a little longer. See the delivery charges below.',
+      body: 'We deliver across Bangladesh. Inside Dhaka is faster and cheaper. Outside Dhaka takes a little longer. See the delivery charges above.',
     },
     {
       heading: 'Cash on delivery',
