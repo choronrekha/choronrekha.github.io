@@ -36,9 +36,9 @@ brand's own identity: deep navy, copper, off-white paper, kraft. Dials: VARIANCE
 ### Tokens (defined in `src/styles/global.css`; never hardcode colors elsewhere)
 | token | value | use |
 |---|---|---|
-| `--navy` | `#1B2A4A` | primary ink, primary buttons, header text, footer bg |
+| `--navy` | `#1D2D4C` | primary ink, primary buttons, header text, footer bg |
 | `--navy-deep` | `#121D35` | hover on navy, darkest text |
-| `--copper` | `#B9772F` | the ONE accent: stripes, small highlights, active states, motif lines |
+| `--copper` | `#B9763A` | the ONE accent: stripes, small highlights, active states, motif lines |
 | `--copper-ink` | `#8E5620` | copper when used as small text on paper (contrast safe) |
 | `--paper` | `#F6F4EE` | page background (matches logo background) |
 | `--paper-2` | `#EDE8DE` | secondary surface: image wells, product card backgrounds |
