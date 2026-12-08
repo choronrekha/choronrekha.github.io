@@ -60,15 +60,15 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'surma-driver',
-    name: 'Surma Driving Moccasin',
+    slug: 'surma-loafer',
+    name: 'Surma Suede Loafer',
     category: 'men',
-    kind: 'Suede driving moccasin',
-    color: 'Navy',
+    kind: 'Suede bit loafer',
+    color: 'Slate blue',
     price: 3450,
     sizes: sizes(39, 45),
     description:
-      'A navy suede moccasin with a flexible sole, soft enough for long drives and relaxed days out. Wear it with chinos or a light panjabi. Keep it away from puddles, as suede does not like monsoon streets.',
+      'A slate blue suede loafer with a metal bit across the vamp. Smart enough for the office, easy with chinos or a light panjabi on a day out. Keep it away from puddles, as suede does not like monsoon streets.',
     fit: 'Snug at first. The suede gives after a few wears, so stay with your usual size.',
     materials: ['Suede upper', 'Soft lining', 'Cushioned footbed', 'Flexible rubber sole'],
     care: [
@@ -82,11 +82,11 @@ export const products: Product[] = [
     name: 'Feni Chappal',
     category: 'sandals',
     kind: 'Two-strap leather slide chappal',
-    color: 'Tan',
+    color: 'Black and tan',
     price: 1450,
     sizes: sizes(36, 45),
     description:
-      'A two-strap leather slide in tan. Made for everyday wear around the house, the neighbourhood and the mosque. The straps soften quickly and the footbed shapes to your foot.',
+      'A two-strap leather slide, black straps on a tan footbed. Made for everyday wear around the house, the neighbourhood and the mosque. The straps soften quickly and the footbed shapes to your foot.',
     fit: 'True to size. Straps loosen slightly with wear, so take your usual size.',
     materials: ['Leather straps', 'Cushioned footbed', 'Rubber sole'],
     care: [
@@ -199,11 +199,11 @@ export const products: Product[] = [
     name: 'Gorai Flat Sandal',
     category: 'women',
     kind: 'Flat strappy leather sandal',
-    color: 'Tan',
+    color: 'Tan multi',
     price: 1750,
     sizes: sizes(36, 41),
     description:
-      'A flat tan sandal with thin leather straps. Easy for market days, a walk by the lake or a trip to Cox\'s Bazar. It is light and packs flat in a bag.',
+      'A flat sandal with crossed leather straps in tan, red and cream. Easy for market days, a walk by the lake or a trip to Cox\'s Bazar. It is light and packs flat in a bag.',
     fit: 'True to size. Adjust the buckle to your foot.',
     materials: ['Leather straps', 'Cushioned footbed', 'Rubber sole', 'Metal buckle'],
     care: [

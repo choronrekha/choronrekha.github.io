@@ -130,7 +130,7 @@ Names come from Bangladeshi rivers. Prices are placeholders in BDT for the owner
 | padma-derby | Padma Derby | men | plain-toe leather derby | Dark brown | 39-45 | 4450 |
 | meghna-loafer | Meghna Penny Loafer | men | leather penny loafer | Tan | 39-45 | 3950 |
 | karnaphuli-chelsea | Karnaphuli Chelsea Boot | men | leather chelsea boot | Black | 39-45 | 5250 |
-| surma-driver | Surma Driving Moccasin | men | suede driving moccasin | Navy | 39-45 | 3450 |
+| surma-loafer | Surma Suede Loafer | men | suede bit loafer | Slate blue | 39-45 | 3450 |
 | feni-chappal | Feni Chappal | sandals | two-strap leather slide chappal | Tan | 36-45 | 1450 |
 | teesta-kolhapuri | Teesta Kolhapuri | sandals | braided leather kolhapuri | Natural | 36-45 | 1850 |
 | jamuna-sandal | Jamuna Strap Sandal | sandals | men's leather sandal with back strap | Brown | 39-45 | 2150 |

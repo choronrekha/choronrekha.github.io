@@ -54,7 +54,7 @@
         "page": "https://unsplash.com/photos/man-wears-black-dress-shoes-uujEPtwq994"
       }
     ],
-    "surma-driver": [
+    "surma-loafer": [
       {
         "id": "1678784973551-f38208de2529",
         "src": "https://images.unsplash.com/photo-1678784973551-f38208de2529",
@@ -62,25 +62,9 @@
         "credit": "Mattia Occhi",
         "creditUrl": "https://unsplash.com/@redzzz97",
         "page": "https://unsplash.com/photos/a-pair-of-shoes-sitting-inside-of-a-box-avUyevopVlg"
-      },
-      {
-        "id": "1556004583-d2aaffbba592",
-        "src": "https://images.unsplash.com/photo-1556004583-d2aaffbba592",
-        "alt": "Person wearing tan suede penny loafers on a street",
-        "credit": "Alex Hudson",
-        "creditUrl": "https://unsplash.com/@aliffhassan91",
-        "page": "https://unsplash.com/photos/man-in-brown-loafers-Cpip61Lp28Q"
       }
     ],
     "feni-chappal": [
-      {
-        "id": "1647672988733-5679b9ffccc7",
-        "src": "https://images.unsplash.com/photo-1647672988733-5679b9ffccc7",
-        "alt": "Stacked tan, black and grey leather slide sandals",
-        "credit": "JL Merilles",
-        "creditUrl": "https://unsplash.com/@jl_merilles",
-        "page": "https://unsplash.com/photos/a-bunch-of-shoes-that-are-stacked-on-top-of-each-other-99cBeQQg_gU"
-      },
       {
         "id": "1678541302416-ef3d75fd27dd",
         "src": "https://images.unsplash.com/photo-1678541302416-ef3d75fd27dd",
@@ -88,6 +72,14 @@
         "credit": "Karthick Gislen",
         "creditUrl": "https://unsplash.com/@karthickgislen",
         "page": "https://unsplash.com/photos/a-person-wearing-sandals-standing-on-a-street-0zXBzmSUCYo"
+      },
+      {
+        "id": "1647672988733-5679b9ffccc7",
+        "src": "https://images.unsplash.com/photo-1647672988733-5679b9ffccc7",
+        "alt": "Stacked tan, black and grey leather slide sandals",
+        "credit": "JL Merilles",
+        "creditUrl": "https://unsplash.com/@jl_merilles",
+        "page": "https://unsplash.com/photos/a-bunch-of-shoes-that-are-stacked-on-top-of-each-other-99cBeQQg_gU"
       }
     ],
     "teesta-kolhapuri": [
@@ -134,25 +126,9 @@
         "credit": "Sincerely Media",
         "creditUrl": "https://unsplash.com/@sincerelymedia",
         "page": "https://unsplash.com/photos/person-wearing-black-sandals-tm9BqnNlKe8"
-      },
-      {
-        "id": "1789110519446-77822570546e",
-        "src": "https://images.unsplash.com/photo-1789110519446-77822570546e",
-        "alt": "Pair of black suede slide sandals with elastic straps on a white background",
-        "credit": "engin akyurt",
-        "creditUrl": "https://unsplash.com/@enginakyurt",
-        "page": "https://unsplash.com/photos/black-suede-slide-sandals-2ZwsVw2_ZxM"
       }
     ],
     "madhumati-flat": [
-      {
-        "id": "1758542988664-49951c5b1999",
-        "src": "https://images.unsplash.com/photo-1758542988664-49951c5b1999",
-        "alt": "Side view of a black mesh ballet flat with a small bow on a white background",
-        "credit": "kimia kazemi",
-        "creditUrl": "https://unsplash.com/@kimick",
-        "page": "https://unsplash.com/photos/a-black-woven-flat-shoe-with-a-bow-D4Go3V8lHDs"
-      },
       {
         "id": "1781194548958-53f6acdb6dec",
         "src": "https://images.unsplash.com/photo-1781194548958-53f6acdb6dec",
@@ -160,6 +136,14 @@
         "credit": "Sou Jest",
         "creditUrl": "https://unsplash.com/@soujest",
         "page": "https://unsplash.com/photos/womans-legs-and-black-flat-shoes-on-a-light-floor-DFam2Z4cJlQ"
+      },
+      {
+        "id": "1758542988664-49951c5b1999",
+        "src": "https://images.unsplash.com/photo-1758542988664-49951c5b1999",
+        "alt": "Side view of a black mesh ballet flat with a small bow on a white background",
+        "credit": "kimia kazemi",
+        "creditUrl": "https://unsplash.com/@kimick",
+        "page": "https://unsplash.com/photos/a-black-woven-flat-shoe-with-a-bow-D4Go3V8lHDs"
       }
     ],
     "ichamati-mule": [
@@ -182,20 +166,20 @@
     ],
     "kushiyara-heel": [
       {
-        "id": "1618615098902-b959e3f1b94d",
-        "src": "https://images.unsplash.com/photo-1618615098902-b959e3f1b94d",
-        "alt": "Pair of black block-heel sandals with ankle straps and a metallic strap on a concrete step",
-        "credit": "Shahzad Faisal",
-        "creditUrl": "https://unsplash.com/@shahzadf",
-        "page": "https://unsplash.com/photos/black-leather-bag-on-gray-concrete-bench-k06ieah5CuU"
-      },
-      {
         "id": "1734835489244-d1819fcd5e57",
         "src": "https://images.unsplash.com/photo-1734835489244-d1819fcd5e57",
         "alt": "Woman holding her leg wearing a black platform block-heel sandal with an ankle strap",
         "credit": "Florencia Simonini",
         "creditUrl": "https://unsplash.com/@florenciasimonini",
         "page": "https://unsplash.com/photos/a-woman-in-high-heels-is-bent-over-o4xlr_dlQgw"
+      },
+      {
+        "id": "1618615098902-b959e3f1b94d",
+        "src": "https://images.unsplash.com/photo-1618615098902-b959e3f1b94d",
+        "alt": "Pair of black block-heel sandals with ankle straps and a metallic strap on a concrete step",
+        "credit": "Shahzad Faisal",
+        "creditUrl": "https://unsplash.com/@shahzadf",
+        "page": "https://unsplash.com/photos/black-leather-bag-on-gray-concrete-bench-k06ieah5CuU"
       }
     ],
     "gorai-sandal": [
@@ -242,14 +226,6 @@
         "credit": "Anh Tuan To",
         "creditUrl": "https://unsplash.com/@tuan1561",
         "page": "https://unsplash.com/photos/person-in-white-pants-and-white-nike-sneakers-SWFNDe0TvM0"
-      },
-      {
-        "id": "1765710307817-db7fd96602d4",
-        "src": "https://images.unsplash.com/photo-1765710307817-db7fd96602d4",
-        "alt": "Seen from above, feet in white canvas low-top sneakers on asphalt next to green canvas shoes",
-        "credit": "Tuaans",
-        "creditUrl": "https://unsplash.com/@tuaans_",
-        "page": "https://unsplash.com/photos/two-pairs-of-sneakers-on-asphalt-ground-0eVzM8_Ru8I"
       }
     ],
     "dhaleshwari-suede": [
@@ -278,33 +254,25 @@
         "credit": "Vova Mosienko",
         "creditUrl": "https://unsplash.com/@vovka2007",
         "page": "https://unsplash.com/photos/a-blue-rope-on-a-boat-8iy5VCa6qMQ"
-      },
-      {
-        "id": "1564165817642-2eba63d14bf3",
-        "src": "https://images.unsplash.com/photo-1564165817642-2eba63d14bf3",
-        "alt": "Feet in blue knit running shoes standing in front of a brick wall",
-        "credit": "Daniel Gotteswinter",
-        "creditUrl": "https://unsplash.com/@kurantrubys",
-        "page": "https://unsplash.com/photos/person-wearing-blue-shoes-zLWBAG97JdE"
       }
     ]
   },
   "brand": {
     "hero": {
-      "id": "1638299877001-cf17be2c1fdd",
-      "src": "https://images.unsplash.com/photo-1638299877001-cf17be2c1fdd",
-      "alt": "Pair of brown leather lace-up shoes on a dark wooden floor in warm light",
-      "credit": "SHAKEEL AHAMMED",
-      "creditUrl": "https://unsplash.com/@shakeelaller",
-      "page": "https://unsplash.com/photos/a-pair-of-brown-shoes-sitting-on-top-of-a-wooden-floor-NJ2zvp2Z1c0"
-    },
-    "men": {
       "id": "1657034321685-1fba1b2751f3",
       "src": "https://images.unsplash.com/photo-1657034321685-1fba1b2751f3",
       "alt": "Pair of brown leather derby shoes on a sunlit wooden floor",
       "credit": "Clay Banks",
       "creditUrl": "https://unsplash.com/@claybanks",
       "page": "https://unsplash.com/photos/a-pair-of-shoes-on-a-wood-floor-SwkJJoHJDiQ"
+    },
+    "men": {
+      "id": "1638299877001-cf17be2c1fdd",
+      "src": "https://images.unsplash.com/photo-1638299877001-cf17be2c1fdd",
+      "alt": "Pair of brown leather lace-up shoes on a dark wooden floor in warm light",
+      "credit": "SHAKEEL AHAMMED",
+      "creditUrl": "https://unsplash.com/@shakeelaller",
+      "page": "https://unsplash.com/photos/a-pair-of-brown-shoes-sitting-on-top-of-a-wooden-floor-NJ2zvp2Z1c0"
     },
     "women": {
       "id": "1718365839293-820018fcc82c",
