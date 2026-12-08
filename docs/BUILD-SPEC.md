@@ -16,8 +16,8 @@ A storefront for **চরণরেখা / Choronrekha Footwear**, a new Banglad
 - Language: English interface. Bangla appears in the wordmark and in a few deliberate headline accents.
 - Photos: free-licensed Unsplash photography as placeholders until the brand shoots its own. Hotlinked
   from images.unsplash.com. No AI-generated images anywhere.
-- Hosting: static site on GitHub Pages at `https://mikdad00000.github.io/choronrekha/` (base path
-  `/choronrekha`). Every internal link and asset URL MUST go through the `url()` helper in `src/lib/url.ts`.
+- Hosting: static site on GitHub Pages at `https://choronrekha.github.io` (organization site, served at
+  the root). Every internal link and asset URL MUST go through the `url()` helper in `src/lib/url.ts`.
 
 ## 2. Design read
 
