@@ -1,0 +1,130 @@
+---
+import ProductCard from '../ProductCard.astro';
+import Icon from '../Icon.astro';
+import { getFeatured } from '../../lib/catalog';
+import { home } from '../../data/copy';
+import { url } from '../../lib/url';
+
+const products = getFeatured().slice(0, 6);
+---
+
+<section class="section new">
+  <div class="container" data-reveal>
+    <div class="new__head">
+      <h2 class="h2">{home.newRail.title}</h2>
+      <div class="new__tools">
+        <a class="link-arrow" href={url('/shop/')}>All shoes <Icon name="arrow-right" /></a>
+        <div class="new__btns">
+          <button type="button" class="new__btn" data-dir="-1" aria-label="Previous shoes"><Icon name="arrow-left" /></button>
+          <button type="button" class="new__btn" data-dir="1" aria-label="Next shoes"><Icon name="arrow-right" /></button>
+        </div>
+      </div>
+    </div>
+    <div class="new__rail" tabindex="0" role="region" aria-label={home.newRail.title}>
+      {
+        products.map((p) => (
+          <div class="new__item">
+            <ProductCard product={p} sizes="(min-width: 1100px) 24vw, 62vw" />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.new').forEach((root) => {
+    const rail = root.querySelector<HTMLElement>('.new__rail');
+    if (!rail) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.querySelectorAll<HTMLButtonElement>('.new__btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = rail.querySelector<HTMLElement>('.new__item');
+        const gap = parseFloat(getComputedStyle(rail).columnGap || '0') || 0;
+        const step = item ? item.getBoundingClientRect().width + gap : rail.clientWidth;
+        rail.scrollBy({ left: Number(btn.dataset.dir) * step, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+  });
+</script>
+
+<style>
+  .new__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .new__tools {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .new__btns {
+    display: none;
+    gap: 0.5rem;
+  }
+
+  .new__btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--navy);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--navy);
+    cursor: pointer;
+    transition:
+      background-color 200ms var(--ease),
+      color 200ms var(--ease);
+  }
+
+  .new__btn:hover {
+    background: var(--navy);
+    color: var(--paper);
+  }
+
+  .new__rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 62%;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  .new__rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .new__item {
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 768px) {
+    .new__rail {
+      grid-auto-columns: calc((100% - 3rem) / 3.3);
+      gap: 1.5rem;
+    }
+
+    .new__btns {
+      display: flex;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .new__rail {
+      grid-auto-columns: calc((100% - 4.5rem) / 4.3);
+    }
+  }
+</style>

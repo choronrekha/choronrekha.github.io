@@ -1,0 +1,119 @@
+---
+import Icon from '../Icon.astro';
+import { home } from '../../data/copy';
+import { site } from '../../data/site';
+import { taka } from '../../lib/format';
+import { url } from '../../lib/url';
+
+const icons = ['handbag', 'whatsapp', 'money'] as const;
+const { dhaka, outside } = site.delivery;
+---
+
+<section class="section" id="ordering">
+  <div class="container" data-reveal>
+    <h2 class="h2 ord__title">{home.ordering.title}</h2>
+    <ol class="ord__steps">
+      {
+        home.ordering.steps.map((s, i) => (
+          <li class="step">
+            <span class="step__node"><Icon name={icons[i]} /></span>
+            <h3 class="h3">{s.title}</h3>
+            <p class="muted">{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="ord__facts">
+      <span>
+        {dhaka.label} {taka(dhaka.fee)}, {dhaka.days}. {outside.label} {taka(outside.fee)}, {outside.days}.
+      </span>
+      <a class="link-arrow" href={url('/delivery-exchange/')}>Delivery &amp; exchange <Icon name="arrow-right" /></a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .ord__title {
+    margin-bottom: 2.5rem;
+  }
+
+  .ord__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem;
+    position: relative;
+  }
+
+  /* mobile: the line runs down the left */
+  .ord__steps::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 22px;
+    bottom: 22px;
+    border-left: 1.5px solid var(--copper);
+  }
+
+  .step {
+    position: relative;
+    padding-left: 4rem;
+  }
+
+  .step__node {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--paper);
+    border: 1.5px solid var(--copper);
+    border-radius: var(--radius);
+    color: var(--navy);
+  }
+
+  .step h3 {
+    margin-bottom: 0.35rem;
+    padding-top: 0.55rem;
+  }
+
+  .step p {
+    max-width: 34ch;
+  }
+
+  .ord__facts {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .ord__steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .ord__steps::before {
+      left: 0;
+      right: 0;
+      top: 22px;
+      bottom: auto;
+      border-left: 0;
+      border-top: 1.5px solid var(--copper);
+    }
+
+    .step {
+      padding-left: 0;
+      padding-top: 4rem;
+    }
+
+    .step h3 {
+      padding-top: 0;
+    }
+  }
+</style>
