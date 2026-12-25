@@ -6,11 +6,11 @@ export const site = {
   description:
     'Choronrekha (চরণরেখা) is a Bangladeshi footwear brand: leather shoes, sandals, women’s footwear and sneakers. Cash on delivery across Bangladesh.',
   /**
-   * WhatsApp number that receives orders, digits only with country code, e.g. '8801XXXXXXXXX'.
-   * TODO(owner): set the order number. While empty, order links open WhatsApp and let the
-   * customer pick the chat to send to.
+   * WhatsApp number that receives orders, digits only with country code. This is the business
+   * number given by the owner on 2026-12-26 (01540-590610). While empty, order links open
+   * WhatsApp and let the customer pick the chat to send to.
    */
-  whatsapp: '',
+  whatsapp: '8801540590610',
   facebook: '', // TODO(owner): Facebook page URL
   email: '', // TODO(owner): contact email
   delivery: {
